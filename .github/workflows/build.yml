@@ -11,6 +11,7 @@ jobs:
           java-version: 21
       - run: unzip -o '*.zip'
       - run: mvn -B -f DonutCore/pom.xml clean package
+      - run: sed -i 's/1.21.4-R0.1/1.21.3-R0.1/' DonutCore/pom.xml
       - uses: actions/upload-artifact@v4
         with:
           name: DonutCore-jar
